@@ -99,7 +99,7 @@ _Avoid_: Webhook
 ### Access
 
 **Credentials**:
-The OAuth1 consumer key and secret plus token value and secret that authorize API calls, set globally or passed per call.
+The OAuth1 consumer key and secret plus token value and secret that authorize API calls. Resolved per call in this order: passed with the call, supplied when the client was built, set globally. A client built with its own Credentials never falls back to the global ones.
 _Avoid_: API key, login
 
 ### Requests
