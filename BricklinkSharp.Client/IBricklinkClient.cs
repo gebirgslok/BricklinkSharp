@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 
 namespace BricklinkSharp.Client;
 
-public interface IBricklinkClient : IDisposable
+public interface IBricklinkClient
 {
     Task<CatalogItem> GetCatalogItemAsync(ItemType type,
         string itemNumber,

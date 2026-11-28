@@ -36,7 +36,7 @@ public class BricklinkClientTests
     [TestCase("//img.bricklink.com/ItemImage/PN/34/43898pb006.png", "http")]
     public void EnsureImageUrlScheme(string url, string scheme)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var uri = client.EnsureImageUrlScheme(url, scheme);
 
         ClassicAssert.AreEqual($"{scheme}://img.bricklink.com/ItemImage/PN/34/43898pb006.png", uri.AbsoluteUri);
@@ -46,7 +46,7 @@ public class BricklinkClientTests
     [Test]
     public async Task Should_BeServedByBrickLink_When_ImageUrlsAreBuilt()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         using var http = new HttpClient();
 
         foreach (var uri in new[] { client.GetSetImage("6090-1"), client.GetPartImageForColor("2540", 10) })

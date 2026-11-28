@@ -1,6 +1,6 @@
 ---
 github_issue: 46
-status: draft
+status: in-progress
 created: 2026-11-15
 ---
 
@@ -29,12 +29,12 @@ Clients resolve Credentials from the global `BricklinkClientConfiguration.Instan
 
 ### Phase 1 — Core seam and non-disposable client
 Goal: core exposes the credentials function overload and `IBricklinkClient` is no longer disposable; everything builds and passes.
-- [ ] 1.1 Add the `Build(HttpClient, Func<BricklinkCredentials>, IRequestHandler?)` overload; thread the function through `BricklinkRequestExecutorOptions` so a function-built client never reads `Instance`
-- [ ] 1.2 Throw `BricklinkException` when a function-built client has no usable Credentials
-- [ ] 1.3 Remove `IDisposable` from `IBricklinkClient` and the finalizer/`Dispose`/`_disposeHttpClient` from `BricklinkClient`; parameterless `Build` uses a shared static `HttpClient`
-- [ ] 1.4 Replace `using var client` in tests and demos
-- [ ] 1.5 Tests: function Credentials signed into the request, per-call wins, no fallback to `Instance`, missing Credentials throw
-- [ ] 1.6 `CHANGELOG.md`: `Added` (overload) and `Removed` (`IDisposable`, 2.0.0 break)
+- [x] 1.1 Add the `Build(HttpClient, Func<BricklinkCredentials>, IRequestHandler?)` overload; thread the function through `BricklinkRequestExecutorOptions` so a function-built client never reads `Instance`
+- [x] 1.2 Throw `BricklinkException` when a function-built client has no usable Credentials
+- [x] 1.3 Remove `IDisposable` from `IBricklinkClient` and the finalizer/`Dispose`/`_disposeHttpClient` from `BricklinkClient`; parameterless `Build` uses a shared static `HttpClient`
+- [x] 1.4 Replace `using var client` in tests and demos
+- [x] 1.5 Tests: function Credentials signed into the request, per-call wins, no fallback to `Instance`, missing Credentials throw
+- [x] 1.6 `CHANGELOG.md`: `Added` (overload) and `Removed` (`IDisposable`, 2.0.0 break)
 
 ### Phase 2 — DI package and tests
 Goal: the new package builds and its tests pass, with no network.

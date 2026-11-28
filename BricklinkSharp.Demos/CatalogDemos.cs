@@ -34,7 +34,7 @@ internal static class CatalogDemos
 {
     public static async Task GetKnownColorsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var knownColors = await client.GetKnownColorsAsync(ItemType.Part, "3006");
 
         PrintHelper.PrintAsJson(knownColors);
@@ -42,7 +42,7 @@ internal static class CatalogDemos
 
     public static async Task GetPriceGuideDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var priceGuide = await client.GetPriceGuideAsync(ItemType.Part, "3003", colorId: 1,
             source: PriceGuideSource.Sold, condition: Condition.Used);
 
@@ -51,7 +51,7 @@ internal static class CatalogDemos
 
     public static async Task GetSubsetsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var subsets = await client.GetSubsetsAsync(ItemType.Set, "1095-1", breakMinifigs: false);
 
         PrintHelper.PrintAsJson(subsets);
@@ -59,7 +59,7 @@ internal static class CatalogDemos
 
     public static async Task GetSupersetsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var supersets = await client.GetSupersetsAsync(ItemType.Minifig, "aqu004", 0);
 
         PrintHelper.PrintAsJson(supersets);
@@ -67,7 +67,7 @@ internal static class CatalogDemos
 
     public static async Task GetSupersetsDemo2()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var colorId = 8; //Brown
         var supersets = await client.GetSupersetsAsync(ItemType.Part, "40232", colorId);
 
@@ -76,7 +76,7 @@ internal static class CatalogDemos
 
     public static async Task GetCatalogItemDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var catalogItem = await client.GetCatalogItemAsync(ItemType.Minifig, "sw0693");
 
         PrintHelper.PrintAsJson(catalogItem);
@@ -84,7 +84,7 @@ internal static class CatalogDemos
 
     public static async Task GetCatalogItemImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var catalogImage = await client.GetCatalogImageAsync(ItemType.Part, "2540", 8);
 
         PrintHelper.PrintAsJson(catalogImage);
@@ -92,7 +92,7 @@ internal static class CatalogDemos
 
     public static void GetPartImageForColorDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var uri = client.GetPartImageForColor("2540", 10);
 
         Console.WriteLine($"URL: {uri.AbsoluteUri}");
@@ -100,7 +100,7 @@ internal static class CatalogDemos
 
     public static void GetBookImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var bookIds = new List<string>
         {
@@ -116,7 +116,7 @@ internal static class CatalogDemos
 
     public static void GetGearImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var gearIds = new List<string>
         {
@@ -132,7 +132,7 @@ internal static class CatalogDemos
 
     public static void GetCatalogImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var catalogIds = new List<string>
         {
@@ -148,7 +148,7 @@ internal static class CatalogDemos
 
     public static void GetInstructionImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var instructionIds = new List<string>
         {
@@ -164,7 +164,7 @@ internal static class CatalogDemos
 
     public static void GetOriginalBoxImageDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var boxIds = new List<string>
         {
@@ -180,7 +180,7 @@ internal static class CatalogDemos
 
     public static void EnsureImageUrlSchemeDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var uri = client.EnsureImageUrlScheme("//img.bricklink.com/ItemImage/PN/34/43898pb006.png", "https");
 
         Console.WriteLine($"URL: {uri.AbsoluteUri}");

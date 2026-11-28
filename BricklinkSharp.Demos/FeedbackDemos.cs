@@ -34,7 +34,7 @@ internal static class FeedbackDemos
 {
     public static async Task GetFeedbacksDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         var feedbackInList = await client.GetFeedbacksAsync(Direction.In);
         Console.WriteLine("Received feedback ('In'):");
@@ -47,7 +47,7 @@ internal static class FeedbackDemos
 
     public static async Task GetFeedbackDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var feedbackInList = await client.GetFeedbacksAsync(Direction.In);
         var id = feedbackInList.First().Id;
 
@@ -58,7 +58,7 @@ internal static class FeedbackDemos
 
     public static async Task PostFeedbackDemo(int orderId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var feedback = await client.PostFeedbackAsync(orderId, Rating.Praise, "Awesome transaction, praise!");
 
         Console.WriteLine("Posted feedback:");
@@ -67,7 +67,7 @@ internal static class FeedbackDemos
 
     public static async Task ReplyToFeedbackDemo(int feedbackId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         await client.ReplyToFeedbackAsync(feedbackId, "Thank you for your kind comment.");
     }
 }

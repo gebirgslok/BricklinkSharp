@@ -90,7 +90,7 @@ public class ImageUrlsTests
     [Test]
     public void Should_UseClientDispatchers_When_CallingGetImageAndGetThumbnail()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
 
         ClassicAssert.AreEqual("https://img.bricklink.com/ItemImage/SN/0/6090-1.png",
             client.GetImage("6090-1", ItemType.Set)!.AbsoluteUri);

@@ -33,7 +33,7 @@ internal static class SettingDemos
 {
     public static async Task<ShippingMethod[]> GetShippingMethodsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var shippingMethods = await client.GetShippingMethodsAsync();
 
         PrintHelper.PrintAsJson(shippingMethods);
@@ -43,7 +43,7 @@ internal static class SettingDemos
 
     public static async Task GetShippingMethodDemo(int shippingMethodId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var shippingMethod = await client.GetShippingMethodAsync(shippingMethodId);
 
         PrintHelper.PrintAsJson(shippingMethod);

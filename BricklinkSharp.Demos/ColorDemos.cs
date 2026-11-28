@@ -32,7 +32,7 @@ internal static class ColorDemos
 {
     public static async Task GetColorDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var color = await client.GetColorAsync(15);
 
         PrintHelper.PrintAsJson(color);
@@ -40,7 +40,7 @@ internal static class ColorDemos
 
     public static async Task GetColorsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var colors = await client.GetColorsAsync();
 
         PrintHelper.PrintAsJson(colors);

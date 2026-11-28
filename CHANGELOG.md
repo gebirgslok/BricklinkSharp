@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - .NET 10 build target
+- `BricklinkClientFactory.Build(HttpClient, Func<BricklinkCredentials>, IRequestHandler?)`: the client takes its default Credentials from the function on every call and never reads `BricklinkClientConfiguration.Instance`; missing Credentials throw `BricklinkMissingCredentialsException` ([ADR 0004](docs/adr/0004-di-package-and-credentials-seam.md))
 - `BricklinkInvalidResponseException`, thrown when a response body is not valid JSON, lacks `meta` or does not match the expected shape
 
 ### Changed
@@ -94,6 +95,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Removed
 - **Breaking:** `OrderBase` (`OrderDetails` now derives from `Order`), `FeedbackBase` (now an internal post body) and `SuperSubSetEntryBase` (`Item` and `Quantity` are declared on `SupersetEntry` and `SubsetEntry`)
 - **Breaking:** `IBricklinkClient.GetPartOutValueFromPageAsync` and everything that existed only for it: `PartOutResult`, `PartOutItemType`, `BricklinkPartOutParseErrorException`, `BricklinkPartOutRequestErrorException` and the exchange rate service (`BricklinkSharp.Client.CurrencyRates`, including `ExchangeRatesApiDotIoConfiguration`). BrickLink now protects the scraped page with a bot challenge, so the method no longer works. The public `BricklinkClient` constructor no longer takes an `IExchangeRatesService`
+- **Breaking:** `IBricklinkClient` no longer implements `IDisposable`; remove `using` from `using var client = BricklinkClientFactory.Build()`. The client owns no resources: the parameterless `Build` now shares one static `HttpClient` ([ADR 0004](docs/adr/0004-di-package-and-credentials-seam.md))
 
 ## 1.9.1 - 2026-06-19
 

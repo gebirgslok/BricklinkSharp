@@ -32,7 +32,7 @@ internal static class CategoryDemos
 {
     public static async Task GetCategoryDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var category = await client.GetCategoryAsync(1);
 
         PrintHelper.PrintAsJson(category);
@@ -40,7 +40,7 @@ internal static class CategoryDemos
 
     public static async Task GetCategoriesDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var categories = await client.GetCategoriesAsync();
 
         PrintHelper.PrintAsJson(categories);
