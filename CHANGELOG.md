@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - .NET 10 build target
 - `BricklinkClientFactory.Build(HttpClient, Func<BricklinkCredentials>, IRequestHandler?)`: the client takes its default Credentials from the function on every call and never reads `BricklinkClientConfiguration.Instance`; missing Credentials throw `BricklinkMissingCredentialsException` ([ADR 0004](docs/adr/0004-di-package-and-credentials-seam.md))
+- New package `BricklinkSharp.Extensions.DependencyInjection` (netstandard2.0, same version as the core): `services.AddBrickLinkClient(Action<BricklinkCredentials>)` and `services.AddBrickLinkClient(IConfigurationSection)` register a transient `IBricklinkClient` on a named `HttpClient` (returned as `IHttpClientBuilder`), pick up an optional `IRequestHandler` from the container and never read `BricklinkClientConfiguration.Instance` ([ADR 0004](docs/adr/0004-di-package-and-credentials-seam.md))
 - `BricklinkInvalidResponseException`, thrown when a response body is not valid JSON, lacks `meta` or does not match the expected shape
 
 ### Changed

@@ -38,12 +38,12 @@ Goal: core exposes the credentials function overload and `IBricklinkClient` is n
 
 ### Phase 2 — DI package and tests
 Goal: the new package builds and its tests pass, with no network.
-- [ ] 2.1 Create `BricklinkSharp.Extensions.DependencyInjection` project (netstandard2.0, `Directory.Build.props` version) and add it to `BricklinkSharp.sln`
-- [ ] 2.2 `AddBrickLinkClient` overloads (`Action<BricklinkCredentials>` and `IConfigurationSection`), returning `IHttpClientBuilder`
-- [ ] 2.3 Optional `IRequestHandler` resolution; lazy Credentials validation on first resolve
-- [ ] 2.4 Create `BricklinkSharp.Extensions.DependencyInjection.Tests` (NUnit, fake primary handler via `ConfigurePrimaryHttpMessageHandler`)
-- [ ] 2.5 Tests: registered Credentials in `Authorization`, per-call wins, missing Credentials throw without `Instance` fallback, `IRequestHandler` picked up, configuration-section binding
-- [ ] 2.6 `CHANGELOG.md` `Added` entry for the package
+- [x] 2.1 Create `BricklinkSharp.Extensions.DependencyInjection` project (netstandard2.0, `Directory.Build.props` version) and add it to `BricklinkSharp.sln`
+- [x] 2.2 `AddBrickLinkClient` overloads (`Action<BricklinkCredentials>` and `IConfigurationSection`), returning `IHttpClientBuilder`
+- [x] 2.3 Optional `IRequestHandler` resolution; lazy Credentials validation on first resolve
+- [x] 2.4 Create `BricklinkSharp.Extensions.DependencyInjection.Tests` (NUnit, fake primary handler via `ConfigurePrimaryHttpMessageHandler`)
+- [x] 2.5 Tests: registered Credentials in `Authorization`, per-call wins, missing Credentials throw without `Instance` fallback, `IRequestHandler` picked up, configuration-section binding
+- [x] 2.6 `CHANGELOG.md` `Added` entry for the package
 
 ### Phase 3 — Docs, demo and release
 Goal: users can find and use the package, and a tag releases both packages.
