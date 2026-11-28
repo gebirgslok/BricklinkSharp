@@ -36,39 +36,10 @@ namespace BricklinkSharp.Client;
 internal sealed class BricklinkClient : IBricklinkClient
 {
     private readonly IEndpointSender _sender;
-    private readonly HttpClient _httpClient;
-    private readonly bool _disposeHttpClient;
 
-    private bool _isDisposed;
-
-    public BricklinkClient(BricklinkRequestExecutor executor, HttpClient httpClient, bool disposeHttpClient)
+    public BricklinkClient(BricklinkRequestExecutor executor)
     {
         _sender = executor;
-        _httpClient = httpClient;
-        _disposeHttpClient = disposeHttpClient;
-    }
-
-    ~BricklinkClient()
-    {
-        Dispose(false);
-    }
-
-    private void Dispose(bool disposing)
-    {
-        if (_isDisposed)
-        {
-            return;
-        }
-
-        if (disposing)
-        {
-            if (_disposeHttpClient)
-            {
-                _httpClient.Dispose();
-            }
-        }
-
-        _isDisposed = true;
     }
 
     public Task<CatalogItem> GetCatalogItemAsync(ItemType type,
@@ -436,12 +407,6 @@ internal sealed class BricklinkClient : IBricklinkClient
         CancellationToken cancellationToken = default)
     {
         return _sender.SendAsync(Endpoints.UpdateOrder(orderId, updateOrder), credentials, cancellationToken);
-    }
-
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
     }
 
     public Task<Coupon[]> GetCouponsAsync(Direction direction = Direction.Out,

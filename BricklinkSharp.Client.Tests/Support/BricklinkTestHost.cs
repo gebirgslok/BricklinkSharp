@@ -1,4 +1,4 @@
-#region License
+﻿#region License
 // Copyright (c) 2020 Jens Eisenbach
 //
 // Permission is hereby granted, free of charge, to any person
@@ -54,7 +54,7 @@ internal sealed class BricklinkTestHost : IDisposable
         Handler = handler;
         Executor = executor;
         _httpClient = httpClient;
-        Client = new BricklinkClient(executor, httpClient, disposeHttpClient: false);
+        Client = new BricklinkClient(executor);
     }
 
     internal StubHttpMessageHandler Handler { get; }
@@ -78,7 +78,6 @@ internal sealed class BricklinkTestHost : IDisposable
 
     public void Dispose()
     {
-        Client.Dispose();
         _httpClient.Dispose();
     }
 }

@@ -6,6 +6,8 @@ Strongly-typed C# client for the BrickLink marketplace API (OAuth1, typed JSON, 
 
 - `BricklinkSharp.Client/` — the library (netstandard2.0 + netcoreapp3.x, net5–net10)
 - `BricklinkSharp.Client.Tests/` — NUnit tests
+- `BricklinkSharp.Extensions.DependencyInjection/` — second NuGet package (`AddBrickLinkClient`), netstandard2.0, same version and tag as the core
+- `BricklinkSharp.Extensions.DependencyInjection.Tests/` — NUnit tests, no network
 - `BricklinkSharp.Demos/` — console demos, one file per API area
 - `Build/` — CI helper scripts (version patching, release checks); workflows in `.github/workflows/`
 
@@ -21,6 +23,7 @@ Strongly-typed C# client for the BrickLink marketplace API (OAuth1, typed JSON, 
 ```
 dotnet build BricklinkSharp.sln
 dotnet test BricklinkSharp.Client.Tests
+dotnet test BricklinkSharp.Extensions.DependencyInjection.Tests
 ```
 
 Some tests hit the live BrickLink API and need credentials; the API is limited to 5000 requests/day.
@@ -29,7 +32,7 @@ Some tests hit the live BrickLink API and need credentials; the API is limited t
 
 - BrickLink protects its public HTML pages with a bot challenge (AWS WAF), so scraping them is not an option; use the API only.
 - Every user-visible change: add an entry under `## Unreleased` in `CHANGELOG.md` (Keep a Changelog sections: Added/Changed/Fixed/Removed/Security).
-- Release: rename `Unreleased` to the version and date in `CHANGELOG.md`, bump `PackageVersion` (and `FileVersion`/`InformationalVersion`) in `Directory.Build.props`, merge, then push tag `vX.Y.Z`. `.github/workflows/release.yml` verifies tag = `PackageVersion` plus a changelog section, tests, pushes to NuGet (trusted publishing) and creates the GitHub Release. A manual run of the workflow is a dry run.
+- Release: rename `Unreleased` to the version and date in `CHANGELOG.md`, bump `PackageVersion` (and `FileVersion`/`InformationalVersion`) in `Directory.Build.props`, merge, then push tag `vX.Y.Z`. `.github/workflows/release.yml` verifies tag = `PackageVersion` plus a changelog section, tests, pushes to NuGet (trusted publishing) and creates the GitHub Release. Both packages (`BricklinkSharp`, `BricklinkSharp.Extensions.DependencyInjection`) share `PackageVersion`, are tested, packed, verified and pushed together, and are attached to the Release. A manual run of the workflow is a dry run.
 
 ## Review agents (`.claude/agents/`)
 

@@ -39,9 +39,19 @@ jobs:
       - run: dotnet build BricklinkSharp.sln -c Release
 
       - name: Test
-        run: dotnet test BricklinkSharp.Client.Tests -c Release --no-build
+        run: |
+          dotnet test BricklinkSharp.Client.Tests -c Release --no-build
+          dotnet test BricklinkSharp.Extensions.DependencyInjection.Tests -c Release --no-build
 
       - run: dotnet pack BricklinkSharp.Client -c Release --no-build -o artifacts
+      - run: dotnet pack BricklinkSharp.Extensions.DependencyInjection -c Release --no-build -o artifacts
+
+      - name: Verify both packages
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content Directory.Build.props -Encoding UTF8
+          $version = $props.SelectSingleNode("//Project/PropertyGroup/PackageVersion").InnerText
+          ./Build/assert-packages.ps1 -PackagesDirectory artifacts -Version $version -PackageIds BricklinkSharp,BricklinkSharp.Extensions.DependencyInjection
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -81,4 +91,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || \
-            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --verify-tag artifacts/*.nupkg

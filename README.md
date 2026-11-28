@@ -85,14 +85,28 @@ containerBuilder.Register(c => BricklinkClientFactory.Build())
 	.SingleInstance();
 ```
 
-#### [Microsoft.Extensions.DependencyInjection](https://docs.microsoft.com/de-de/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-5.0) example
+#### [Microsoft.Extensions.DependencyInjection](https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection)
+
+Install the companion package `BricklinkSharp.Extensions.DependencyInjection` (same version as `BricklinkSharp`):
+
+```
+dotnet add package BricklinkSharp.Extensions.DependencyInjection
+```
 
 ```csharp
-services.AddSingleton(typeof(IBricklinkClient), provider =>
+services.AddBrickLinkClient(credentials =>
 {
-    return BricklinkClientFactory.Build();
+    credentials.ConsumerKey = "<Your Consumer Key>";
+    credentials.ConsumerSecret = "<Your Consumer Secret>";
+    credentials.TokenValue = "<Your Token>";
+    credentials.TokenSecret = "<Your Token Secret>";
 });
+
+// or bind ConsumerKey, ConsumerSecret, TokenValue and TokenSecret from configuration:
+services.AddBrickLinkClient(configuration.GetSection("Bricklink"));
 ```
+
+`IBricklinkClient` is registered as transient on an `IHttpClientFactory` client (both overloads return `IHttpClientBuilder`), picks up an optional `IRequestHandler` from the container and never reads `BricklinkClientConfiguration.Instance`. See the [package README](BricklinkSharp.Extensions.DependencyInjection/README.md).
 
 ### Item Catalog
 

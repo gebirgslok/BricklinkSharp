@@ -32,7 +32,7 @@ internal static class MemberDemos
 {
     public static async Task GetMemberRatingDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var rating = await client.GetMemberRatingAsync("bluser");
 
         PrintHelper.PrintAsJson(rating);

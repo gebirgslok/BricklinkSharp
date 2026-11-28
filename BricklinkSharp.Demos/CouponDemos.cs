@@ -34,7 +34,7 @@ internal static class CouponDemos
 {
     internal static async Task UpdateCouponDemo(int couponId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var updateCoupon = new UpdateCoupon
         {
             DiscountType = DiscountType.Fixed,
@@ -50,7 +50,7 @@ internal static class CouponDemos
 
     internal static async Task CreateCouponDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var newCoupon = new NewCoupon("bluser", "Special gift for you")
         {
             DiscountType = DiscountType.Percentage,
@@ -67,7 +67,7 @@ internal static class CouponDemos
 
     internal static async Task DeleteCouponDemo(int couponId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         await client.DeleteCouponAsync(couponId);
 
         Console.WriteLine($"Coupon ID = {couponId} successfully deleted.");
@@ -75,7 +75,7 @@ internal static class CouponDemos
 
     internal static async Task GetCouponDemo(int couponId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var coupon = await client.GetCouponAsync(couponId);
 
         PrintHelper.PrintAsJson(coupon);
@@ -83,7 +83,7 @@ internal static class CouponDemos
 
     internal static async Task GetCouponsDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var coupons = await client.GetCouponsAsync(Direction.Out,
             includedCouponStatusTypes: new List<CouponStatus>
             {

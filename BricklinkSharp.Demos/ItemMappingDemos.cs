@@ -33,7 +33,7 @@ internal static class ItemMappingDemos
 {
     public static async Task GetItemMappingsByElementIdDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var itemMapping = await client.GetItemMappingsByElementIdAsync("300301");
 
         PrintHelper.PrintAsJson(itemMapping);
@@ -41,7 +41,7 @@ internal static class ItemMappingDemos
 
     public static async Task GetItemMappingsByItemDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var itemMapping = await client.GetItemMappingsByItemAsync("3003", 1);
 
         //Green Brick, Modified Facet 3 x 3 - No element ID exists

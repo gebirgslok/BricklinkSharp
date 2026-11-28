@@ -34,7 +34,7 @@ internal static class InventoryDemos
 {
     public static async Task UpdateInventoryDemo(int inventoryId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var inventory = await client.UpdateInventoryAsync(inventoryId, new UpdateInventory { ChangedQuantity = 21, Remarks = "Remarks added." });
 
         PrintHelper.PrintAsJson(inventory);
@@ -42,14 +42,14 @@ internal static class InventoryDemos
 
     public static async Task DeleteInventoryDemo(int inventoryId)
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         await client.DeleteInventoryAsync(inventoryId);
         Console.WriteLine($"Successfully deleted inventory with ID = {inventoryId}.");
     }
 
     public static async Task CreateInventoriesDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var newInventories = new NewInventory[]
         {
             new NewInventory
@@ -86,7 +86,7 @@ internal static class InventoryDemos
 
     public static async Task<Inventory> CreateInventoryDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var newInventory = new NewInventory
         {
             ColorId = 1,
@@ -108,7 +108,7 @@ internal static class InventoryDemos
 
     public static async Task GetInventoryDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var inventory = await client.GetInventoryAsync(1);
 
         PrintHelper.PrintAsJson(inventory);
@@ -116,7 +116,7 @@ internal static class InventoryDemos
 
     public static async Task GetInventoriesDemo()
     {
-        using var client = BricklinkClientFactory.Build();
+        var client = BricklinkClientFactory.Build();
         var inventories = await client.GetInventoriesAsync(new List<ItemType> { ItemType.Part, ItemType.Minifig },
             excludedStatusFlags: new List<InventoryStatus> { InventoryStatus.Reserved });
 

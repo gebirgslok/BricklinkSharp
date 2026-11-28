@@ -32,19 +32,45 @@ public static class BricklinkClientFactory
 {
     private static readonly Uri _baseUri = new("https://api.bricklink.com/api/store/v1/");
 
-    private static IBricklinkClient Build(HttpClient httpClient, bool disposeHttpClient, IRequestHandler? requestHandler = null)
+    // One instance for the process: clients own no resources, so nothing needs to dispose it.
+    private static readonly HttpClient _sharedHttpClient = new();
+
+    private static IBricklinkClient CreateClient(HttpClient httpClient, Func<BricklinkCredentials?> credentialsProvider,
+        IRequestHandler? requestHandler)
     {
-        var options = new BricklinkRequestExecutorOptions(_baseUri, () => BricklinkClientConfiguration.Instance, requestHandler);
-        return new BricklinkClient(new BricklinkRequestExecutor(httpClient, options), httpClient, disposeHttpClient);
+        if (httpClient == null)
+        {
+            throw new ArgumentNullException(nameof(httpClient));
+        }
+
+        var options = new BricklinkRequestExecutorOptions(_baseUri, credentialsProvider, requestHandler);
+        return new BricklinkClient(new BricklinkRequestExecutor(httpClient, options));
     }
 
     public static IBricklinkClient Build(HttpClient httpClient, IRequestHandler? requestHandler = null)
     {
-        return Build(httpClient, false, requestHandler);
+        return CreateClient(httpClient, () => BricklinkClientConfiguration.Instance, requestHandler);
+    }
+
+    /// <summary>
+    /// Builds a client whose default Credentials come from <paramref name="credentialsProvider"/> on every call.
+    /// It never reads <see cref="BricklinkClientConfiguration.Instance"/>; missing Credentials throw a
+    /// <see cref="BricklinkMissingCredentialsException"/>. The function is not called at build time, and
+    /// exceptions it throws propagate unchanged.
+    /// </summary>
+    public static IBricklinkClient Build(HttpClient httpClient, Func<BricklinkCredentials> credentialsProvider,
+        IRequestHandler? requestHandler = null)
+    {
+        if (credentialsProvider == null)
+        {
+            throw new ArgumentNullException(nameof(credentialsProvider));
+        }
+
+        return CreateClient(httpClient, credentialsProvider, requestHandler);
     }
 
     public static IBricklinkClient Build(IRequestHandler? requestHandler = null)
     {
-        return Build(new HttpClient(), true, requestHandler);
+        return Build(_sharedHttpClient, requestHandler);
     }
 }
