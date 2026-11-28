@@ -100,6 +100,8 @@ internal static class Program
         await CouponDemos.CreateCouponDemo();
         await CouponDemos.UpdateCouponDemo(couponId);
 
+        await DependencyInjectionDemo.GetColorsWithInjectedClientDemo();
+
         Console.ReadKey(true);
         return 0;
     }

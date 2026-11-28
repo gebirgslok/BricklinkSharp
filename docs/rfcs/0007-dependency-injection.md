@@ -1,6 +1,6 @@
 ---
 github_issue: 46
-status: in-progress
+status: complete
 created: 2026-11-15
 ---
 
@@ -47,11 +47,11 @@ Goal: the new package builds and its tests pass, with no network.
 
 ### Phase 3 — Docs, demo and release
 Goal: users can find and use the package, and a tag releases both packages.
-- [ ] 3.1 README section for `AddBrickLinkClient`
-- [ ] 3.2 Package README for the NuGet page, wired into the new project
-- [ ] 3.3 `BricklinkSharp.Demos/DependencyInjectionDemo.cs`
-- [ ] 3.4 `release.yml` and `Build/` scripts: check tag against both packages, test both, push both to NuGet, attach to the GitHub Release
-- [ ] 3.5 Update `CLAUDE.md` project layout and release notes for the second package
+- [x] 3.1 README section for `AddBrickLinkClient`
+- [x] 3.2 Package README for the NuGet page, wired into the new project
+- [x] 3.3 `BricklinkSharp.Demos/DependencyInjectionDemo.cs`
+- [x] 3.4 `release.yml` and `Build/` scripts: check tag against both packages, test both, push both to NuGet, attach to the GitHub Release
+- [x] 3.5 Update `CLAUDE.md` project layout and release notes for the second package
 
 ## Risks & alternatives
 - Removing `IDisposable` breaks `using var client` call sites; acceptable in the deliberate 2.0.0 break (ADR 0001) and listed in the changelog.

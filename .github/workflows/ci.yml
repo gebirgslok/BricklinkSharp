@@ -33,9 +33,12 @@ jobs:
       - run: dotnet build BricklinkSharp.sln -c Release
 
       - name: Test
-        run: dotnet test BricklinkSharp.Client.Tests -c Release --no-build
+        run: |
+          dotnet test BricklinkSharp.Client.Tests -c Release --no-build
+          dotnet test BricklinkSharp.Extensions.DependencyInjection.Tests -c Release --no-build
 
       - run: dotnet pack BricklinkSharp.Client -c Release --no-build -o artifacts
+      - run: dotnet pack BricklinkSharp.Extensions.DependencyInjection -c Release --no-build -o artifacts
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
